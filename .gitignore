@@ -1,0 +1,12 @@
+node_modules
+.vercel
+.DS_Store
+Thumbs.db
+
+# Local references and planning documents
+/references/
+/assets/images/profile.jpg
+/content-plan.md
+/design.md
+/personal-branding-strategy.md
+
