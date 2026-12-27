@@ -42,7 +42,7 @@ const unlabeled = perDay.filter((s) => !/target/i.test(s));
 unlabeled.length ? console.warn("WARN  per-day mention without 'target' on same line (review manually):\n  " + unlabeled.join("\n  ")) : ok("all per-day mentions are labelled as targets");
 
 // 4. Required items present
-for (const need of ["69", "as of 26 Dec 2026", "McKinsey.org Forward is an online learning program", "not affiliated with"])
+for (const need of ["80+", "McKinsey.org Forward is an online learning program", "not affiliated with"])
   html.includes(need) ? ok("present: " + need) : fail("missing: " + need);
 
 if (!/ui\.langChanged/.test(jsSrc)) fail("i18n.js missing ui.langChanged");
