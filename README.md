@@ -6,7 +6,7 @@ A bilingual personal portfolio for Ibrahim, an Information Systems student at UP
 
 ## Status
 
-This repository contains the current portfolio source. It has not yet been deployed to `ibrahim-portofolio.vercel.app`; that address still serves an earlier version, so it is not linked here as the live site.
+Live site: https://ibrahim-portofolio.vercel.app
 
 ## Contents
 
@@ -71,4 +71,4 @@ The check verifies that translation keys match between `index.html` and `data/id
 
 ## Deployment
 
-The site is ready to deploy as a static project on Vercel using the repository root. `vercel.json` provides clean URLs, security headers, and cache rules for assets. Connect this repository to the intended Vercel project before treating any public URL as the live portfolio.
+The site deploys as a static project on Vercel from the repository root to the existing `ibrahim-portofolio` project. `vercel.json` provides clean URLs, security headers, and cache rules for assets.
