@@ -104,9 +104,10 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue-600);
+  outline: 3px solid var(--blue-600);
   outline-offset: 3px;
 }
+.section--navy :focus-visible,
 .on-dark :focus-visible {
   outline-color: var(--white);
 }
@@ -115,6 +116,9 @@ a {
   display: none !important;
 }
 
+#main:focus {
+  outline: none;
+}
 .skip-link {
   position: fixed;
   top: 8px;
@@ -183,7 +187,7 @@ a {
   font-size: var(--fs-label);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--blue-600);
 }

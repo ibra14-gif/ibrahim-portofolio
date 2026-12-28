@@ -7,7 +7,7 @@ export function initNav() {
   const btn = document.getElementById("menu-btn");
   if (!header || !list || !btn) return;
 
-  const desktop = window.matchMedia("(min-width: 900px)");
+  const desktop = window.matchMedia("(min-width: 1100px)");
   const links = Array.from(list.querySelectorAll(".nav__link"));
 
   // Scrolled background
@@ -30,20 +30,17 @@ export function initNav() {
     document.body.classList.toggle("menu-lock", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-label", t(open ? "ui.menu.close" : "ui.menu.open"));
-    if (!desktop.matches) {
-      // Hide the closed sheet from assistive tech and the tab order
-      if (open) list.removeAttribute("inert");
-      else list.setAttribute("inert", "");
-    }
+    list.inert = !desktop.matches && !open;
+    document.querySelectorAll("main, footer, .skip-link").forEach((el) => {
+      el.inert = open;
+    });
   };
   const syncMode = () => {
-    if (desktop.matches) {
-      list.removeAttribute("inert");
-      setOpen(false);
-      list.removeAttribute("inert");
-    } else {
-      list.setAttribute("inert", "");
-    }
+    const inList = list.contains(document.activeElement);
+    const onButton = document.activeElement === btn;
+    setOpen(false);
+    if (!desktop.matches && inList) btn.focus();
+    if (desktop.matches && onButton) links[0].focus();
   };
   syncMode();
   desktop.addEventListener("change", syncMode);
@@ -51,9 +48,21 @@ export function initNav() {
   btn.addEventListener("click", () => {
     const open = btn.getAttribute("aria-expanded") !== "true";
     setOpen(open);
-    if (open) links[0].focus();
+    if (open) {
+      list.scrollTop = 0;
+      links[0].focus({ preventScroll: true });
+    }
   });
-  links.forEach((a) => a.addEventListener("click", () => !desktop.matches && setOpen(false)));
+  header.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      if (!desktop.matches) setOpen(false);
+      const destination = document.querySelector(a.hash);
+      if (destination) {
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
+      }
+    });
+  });
 
   document.addEventListener("keydown", (e) => {
     if (btn.getAttribute("aria-expanded") !== "true") return;
@@ -61,16 +70,11 @@ export function initNav() {
       setOpen(false);
       btn.focus();
     } else if (e.key === "Tab") {
-      const focusables = [btn, ...links, ...header.querySelectorAll(".lang__btn")];
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      const focusables = [...header.querySelectorAll("a, button")];
+      const index = focusables.indexOf(document.activeElement);
+      const step = e.shiftKey ? -1 : 1;
+      e.preventDefault();
+      focusables[(index + step + focusables.length) % focusables.length].focus();
     }
   });
 

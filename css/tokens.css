@@ -4,15 +4,15 @@
   --navy-900: #07152a;
   --navy-800: #0b1f3a;
   --navy-700: #12304f;
-  --blue-600: #4a6a87;
-  --blue-400: #7f9bb5;
+  --blue-600: #365978;
+  --blue-400: #a8c4dd;
   --blue-200: #c9d5e1;
   --blue-100: #e6ecf2;
   --blue-50: #f1f4f8;
   --white: #ffffff;
   --paper: #f7f8fa;
   --charcoal-800: #2b2f36;
-  --charcoal-600: #5b6470;
+  --charcoal-600: #485563;
   --charcoal-400: #8b93a0; /* decorative only */
   --line: #d9dee5;
   --line-strong: #b9c2cc;
@@ -31,7 +31,7 @@
   --fs-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
   --fs-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
   --fs-small: 0.875rem;
-  --fs-label: 0.75rem;
+  --fs-label: 0.875rem;
   --fs-stat: clamp(3.5rem, 2.4rem + 5vw, 5rem);
 
   /* Spacing (4-pt base) */

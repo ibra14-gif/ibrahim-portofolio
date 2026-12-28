@@ -87,7 +87,7 @@
 }
 .brand__sub {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
 }
 
 /* Header and navigation */
-@media (max-width: 400px) {
+@media (max-width: 460px) {
   .brand__rule,
   .brand__sub {
     display: none;
@@ -189,11 +189,14 @@
 
 /* Mobile sheet (default) */
 .nav__list {
-  position: fixed;
-  inset: var(--nav-h) 0 0 0;
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(100vh - var(--nav-h));
+  height: calc(100dvh - var(--nav-h));
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  padding: var(--s-5) var(--margin) var(--s-8);
+  padding: var(--s-3) var(--margin) var(--s-5);
   background: var(--white);
   overflow-y: auto;
   visibility: hidden;
@@ -211,7 +214,7 @@
 .nav__link {
   display: flex;
   align-items: center;
-  min-height: 56px;
+  min-height: clamp(48px, 9dvh, 72px);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-serif);
   font-size: var(--fs-h2);
@@ -226,8 +229,32 @@ body.menu-lock {
   overflow: hidden;
 }
 
+/* Keep all destinations visible on short landscape screens. */
+@media (min-width: 600px) and (max-width: 1099px) and (max-height: 480px) {
+  .nav__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-5);
+    align-content: start;
+  }
+  .nav__link {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 1099px) {
+  .nav__link:focus-visible {
+    outline-offset: -3px;
+    background: var(--blue-50);
+    padding-inline: var(--s-3);
+  }
+  .nav__link[aria-current="true"] {
+    border-bottom: 2px solid currentColor;
+  }
+}
+
 /* Desktop navigation */
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .menu-btn {
     display: none;
   }
@@ -236,6 +263,7 @@ body.menu-lock {
   }
   .nav__list {
     position: static;
+    height: auto;
     flex-direction: row;
     align-items: center;
     gap: var(--s-6);
@@ -320,8 +348,8 @@ body.menu-lock {
 }
 .lang__btn {
   position: relative;
-  min-width: 40px;
-  height: 28px;
+  min-width: 44px;
+  height: 38px;
   padding: 0 var(--s-3);
   background: transparent;
   border: 0;
@@ -409,6 +437,11 @@ body.menu-lock {
 .js .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+.js .reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 .js .tree path {
   stroke-dasharray: 1;
