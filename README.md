@@ -2,7 +2,7 @@
 
 **Business. Technology. Problem Solving.**
 
-A bilingual personal portfolio for Ibrahim, an Information Systems student at UPN "Veteran" Yogyakarta building toward a career in business and technology consulting. The site presents his working approach, professional experience, Benedictech as a featured project, education and recognition, and contact links.
+A bilingual personal portfolio for Ibrahim, an Information Systems student at UPN "Veteran" Yogyakarta building toward a career in business and technology consulting. The site presents his working approach, professional experience, selected work (AI & BPO contract pricing research, Benedictech, and AtlasPlay), education and recognition, and contact links.
 
 ## Status
 
@@ -13,7 +13,10 @@ Live site: https://ibrahim-portofolio.vercel.app
 - **About:** background and direction
 - **Approach:** structured problem solving, client and partner engagement, research and evidence, technology fluency, ownership, and bilingual communication
 - **Experience:** Benedictech, Bakpia Juwara Satoe, and PT Kalapa Technology Putera
-- **Featured project:** Benedictech, a bilingual daily business and technology news portal
+- **Selected work:**
+  - **AI & BPO Contract Pricing (`bpo-ai-research`):** independent research on Indonesia BPO and five global providers (FY2020–2025) with Excel, SQL, Python, and an interactive pricing simulator
+  - **Benedictech:** bilingual daily business and technology news portal (`80+` published articles)
+  - **AtlasPlay:** VIP room reservation and operations system built with Vanilla JS, Supabase, and Google Sheets sync
 - **Credentials:** Information Systems studies, McKinsey.org Forward Program, and Best Agent recognition
 - **Contact:** email, LinkedIn, and GitHub links published on the site
 
@@ -39,7 +42,7 @@ No build step or package installation is required.
 ├── assets/
 │   ├── fonts/          Self-hosted font files
 │   ├── icons/          Favicon
-│   └── images/         Profile and Benedictech images
+│   └── images/         Profile, BPO simulator, Benedictech, and AtlasPlay images
 ├── css/                Design tokens and page styles
 ├── data/
 │   └── id.json         Indonesian translations

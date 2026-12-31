@@ -403,7 +403,21 @@
   }
 }
 
-/* ---------- 05 Featured project ---------- */
+/* ---------- 05 Selected work ---------- */
+.case-study {
+  margin-top: var(--s-8);
+}
+.case-study + .case-study {
+  margin-top: var(--s-10);
+  padding-top: var(--s-9);
+  border-top: 2px solid var(--navy-800);
+}
+.case-study__head {
+  max-width: var(--reading);
+}
+.case-study__kicker {
+  margin-bottom: var(--s-3);
+}
 .case-tree {
   width: 160px;
   height: auto;
@@ -413,7 +427,7 @@
   margin-bottom: var(--s-4);
 }
 .case-sub {
-  max-width: 48ch;
+  max-width: 52ch;
   color: var(--charcoal-600);
 }
 .case {
@@ -452,8 +466,70 @@
   line-height: 1.5;
   color: var(--navy-800);
 }
+.case-rail__actions {
+  display: grid;
+  gap: var(--s-3);
+}
 .case-rail .btn {
   width: 100%;
+}
+.pillar__t {
+  color: var(--navy-800);
+}
+
+/* Systems delivery spotlight */
+.spotlight {
+  margin-top: var(--s-10);
+  padding-top: var(--s-9);
+  border-top: 1px solid var(--line-strong);
+}
+.spotlight__grid {
+  row-gap: var(--s-7);
+  align-items: start;
+}
+.spotlight__info,
+.spotlight__media {
+  grid-column: 1 / -1;
+}
+.spotlight__kicker {
+  margin-bottom: var(--s-3);
+}
+.spotlight__title {
+  margin-bottom: var(--s-3);
+}
+.spotlight__sub {
+  max-width: 48ch;
+  color: var(--charcoal-600);
+}
+.spotlight__bullets {
+  margin-top: var(--s-5);
+  max-width: var(--reading);
+}
+.spotlight__stack {
+  margin-top: var(--s-5);
+}
+.spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-6);
+}
+.spotlight__actions .link-arrow {
+  min-height: 44px;
+}
+.spotlight__media figcaption {
+  margin-top: var(--s-3);
+  font-size: 1rem;
+  max-width: var(--reading);
+}
+@media (min-width: 1024px) {
+  .spotlight__info {
+    grid-column: 1 / 6;
+  }
+  .spotlight__media {
+    grid-column: 6 / 13;
+  }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .case-file {
@@ -591,6 +667,7 @@
 .pillar {
   display: grid;
   gap: var(--s-2);
+  align-content: start;
   padding-top: var(--s-4);
   border-top: 2px solid var(--navy-800);
 }
