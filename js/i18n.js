@@ -7,12 +7,47 @@ const UI_EN = {
   "ui.copy": "Copy email",
   "ui.copied": "Copied",
   "ui.langChanged": "Language changed to English",
+  "chat.greeting": "Hi! I'm Ibrahim's AI assistant. Would you like to know about Ibrahim's work experience, skills, or selected work?",
+  "chat.thinking": "Thinking…",
+  "chat.retry": "Try again",
+  "chat.resetDone": "Conversation cleared.",
+  "chat.q.atlasplay": "How does AtlasPlay work?",
+  "chat.q.awards": "What awards has he received?",
+  "chat.q.contact": "How can I contact Ibrahim?",
+  "chat.q.background": "What is Ibrahim's background?",
+  "chat.q.approach": "How does Ibrahim approach problems?",
+  "chat.q.skills": "What skills and tools does he use?",
+  "chat.q.kalapa": "What did Ibrahim do at Kalapa Technology?",
+  "chat.q.benedictech": "What is Ibrahim's role at Benedictech?",
+  "chat.q.compare": "Compare AtlasPlay and the BPO research.",
+  "chat.q.bpo": "Summarize the AI & BPO pricing research.",
+  "chat.q.education": "Where does Ibrahim study?",
+  "chat.q.forward": "Tell me about the Forward Program.",
+  "chat.src.profile": "Profile",
+  "chat.src.about": "About",
+  "chat.src.approach": "Approach",
+  "chat.src.experience": "Experience",
+  "chat.src.work": "Selected Work",
+  "chat.src.bpo": "AI & BPO Research",
+  "chat.src.benedictech": "Benedictech",
+  "chat.src.atlasplay": "AtlasPlay",
+  "chat.src.credentials": "Credentials",
+  "chat.src.awards": "Awards",
+  "chat.src.skills": "Skills",
+  "chat.src.contact": "Contact",
+  "chat.err.unavailable": "The AI assistant is not currently available. Please reach out to Ibrahim directly via the Contact section.",
+  "chat.err.rateLimit": "Too many requests right now. Please wait {seconds} seconds before trying again.",
+  "chat.err.timeout": "The request took too long to respond. Please try again.",
+  "chat.err.network": "Could not reach the assistant. Check your connection and try again.",
+  "chat.err.cancelled": "Request cancelled.",
+  "chat.err.generic": "Something went wrong while generating a reply. Please try again.",
 };
 
 const en = { ...UI_EN };
 let dict = null;
 let current = "en";
 
+export const getLanguage = () => current;
 export const t = (key) => (current === "id" && dict && dict[key]) || en[key] || key;
 
 function parseAttrs(el) {

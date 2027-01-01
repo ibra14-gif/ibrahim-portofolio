@@ -1,22 +1,29 @@
 // Content guardrail check (dev only, not deployed). Run: node tools/check-content.mjs
 import { readFileSync } from "node:fs";
+import { SOURCE_CATALOG } from "../api/_knowledge.js";
 
 const html = readFileSync("index.html", "utf8");
 const id = JSON.parse(readFileSync("data/id.json", "utf8"));
 const jsSrc = readFileSync("js/i18n.js", "utf8");
+const knowledgeRaw = JSON.stringify(SOURCE_CATALOG);
 let failed = 0;
 const fail = (m) => { failed++; console.error("FAIL  " + m); };
 const ok = (m) => console.log("ok    " + m);
 
-// 1. Key parity between HTML and Indonesian dictionary
+// 1. Key parity between HTML + UI_EN dynamic keys and Indonesian dictionary
 const keys = new Set();
 for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) keys.add(m[1]);
 for (const m of html.matchAll(/data-i18n-attr="([^"]+)"/g))
   m[1].split(";").forEach((p) => keys.add(p.split(":")[1].trim()));
-const uiKeys = ["ui.menu.open", "ui.menu.close", "ui.copied", "ui.langChanged"];
-const missing = [...keys].filter((k) => !(k in id));
-const unused = Object.keys(id).filter((k) => !keys.has(k) && !uiKeys.includes(k));
-missing.length ? fail("keys missing in id.json: " + missing.join(", ")) : ok(`all ${keys.size} HTML keys exist in id.json`);
+const uiEnMatch = jsSrc.match(/const UI_EN = \{([\s\S]*?)\};/);
+const uiKeys = [];
+if (uiEnMatch) {
+  for (const m of uiEnMatch[1].matchAll(/"([^"]+)"\s*:/g)) uiKeys.push(m[1]);
+}
+const allRequiredKeys = new Set([...keys, ...uiKeys]);
+const missing = [...allRequiredKeys].filter((k) => !(k in id));
+const unused = Object.keys(id).filter((k) => !allRequiredKeys.has(k));
+missing.length ? fail("keys missing in id.json: " + missing.join(", ")) : ok(`all ${allRequiredKeys.size} EN keys (${keys.size} HTML + ${uiKeys.length} UI_EN) exist in id.json`);
 unused.length ? fail("unused keys in id.json: " + unused.join(", ")) : ok("no unused dictionary keys");
 
 // 2. Claim guardrails across HTML + dictionary (visible copy only)
@@ -59,5 +66,22 @@ for (const need of ["80+", "McKinsey.org Forward is an online learning program",
   html.includes(need) ? ok("present: " + need) : fail("missing: " + need);
 
 if (!/ui\.langChanged/.test(jsSrc)) fail("i18n.js missing ui.langChanged");
+
+// 5. Knowledge base guardrails & source target integrity
+const kbRules = [
+  [/competition|kompetisi|IBCC|Lisan|hospital|rumah sakit/i, "Business Case Competition in knowledge base"],
+  [/0812|\+62|\b\d{4}-\d{4}-\d{4}\b/, "phone number in knowledge base"],
+  [/24 Agustus|24 August|2004|21 tahun|21 years/i, "birth date/age in knowledge base"],
+  [/award-winning|passionate|world-class|visionary|ex-McKinsey|at McKinsey|McKinsey-trained/i, "forbidden wording in knowledge base"],
+  [/three articles (daily|a day|every day)|tiga artikel (setiap hari|sehari)|Publishes three/i, "3/day stated as actual output in knowledge base"],
+];
+for (const [re, label] of kbRules) re.test(knowledgeRaw) ? fail("found " + label) : ok("no " + label);
+
+const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const badTargets = SOURCE_CATALOG.filter((item) => !item.target?.startsWith("#") || !htmlIds.has(item.target.slice(1)));
+badTargets.length
+  ? fail("invalid SOURCE_CATALOG targets: " + badTargets.map((i) => `${i.id}->${i.target}`).join(", "))
+  : ok(`all ${SOURCE_CATALOG.length} knowledge base targets exist in index.html`);
+
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);
